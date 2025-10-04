@@ -1,0 +1,61 @@
+# Application Configuration
+
+# LLM Settings
+llm:
+  model: "gpt-4o-mini"
+  temperature: 0.7
+  max_tokens: 1000
+  streaming: true
+
+# Embedding Settings
+embeddings:
+  model: "text-embedding-3-small"
+  dimension: 1536
+  batch_size: 100
+
+# Vector Store Settings
+vector_store:
+  collection_name: "documents"
+  distance_metric: "cosine"
+  use_memory: true
+  host: "localhost"
+  port: 6333
+
+# RAG Settings
+rag:
+  chunk_size: 800
+  chunk_overlap: 150
+  top_k: 5
+  score_threshold: 0.7
+  enable_reranking: false
+
+# Weather Settings
+weather:
+  cache_duration: 1800  # 30 minutes in seconds
+  timeout: 10  # seconds
+  units: "metric"
+
+# Agent Settings
+agents:
+  decision:
+    confidence_threshold: 0.8
+  weather:
+    retry_attempts: 3
+    backoff_factor: 2
+  rag:
+    min_chunk_length: 50
+    max_chunks_per_query: 10
+
+# UI Settings
+ui:
+  page_title: "AI Assistant - Weather & Document QA"
+  page_icon: "🤖"
+  layout: "wide"
+  max_upload_size: 10  # MB
+  chat_history_limit: 50
+
+# Logging Settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "app.log"
